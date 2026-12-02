@@ -26,7 +26,7 @@ function applyScheduleFilter() {
   if (!visible) {
     scheduleBody.insertAdjacentHTML(
       "beforeend",
-      '<tr class="schedule-note"><td colspan="7">這個分類暫時未有課堂</td></tr>',
+      `<tr class="schedule-note"><td colspan="7">${escapeHtml(WCG.t("schedule.none"))}</td></tr>`,
     );
   }
 }
@@ -40,7 +40,8 @@ document.querySelectorAll(".filter").forEach((button) => {
   });
 });
 
-const scheduleQuery = `*[_type == "course" && language == "zh-hant" && count(classSchedule) > 0]{
+function scheduleQuery() {
+  return `*[_type == "course" && language == "${WCG.slug}" && count(classSchedule) > 0]{
   chineseName,
   englishName,
   "slug": slug.current,
@@ -63,6 +64,7 @@ const scheduleQuery = `*[_type == "course" && language == "zh-hant" && count(cla
     }
   }
 }`;
+}
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -90,6 +92,16 @@ function hongKongParts(iso) {
 }
 
 function formatDate(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  if (WCG.locale === "en") {
+    return new Intl.DateTimeFormat("en-HK", {
+      timeZone: "Asia/Hong_Kong",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(date);
+  }
   const parts = hongKongParts(iso);
   return parts ? `${parts.year}年${parts.month}月${parts.day}日` : "—";
 }
@@ -97,7 +109,7 @@ function formatDate(iso) {
 function formatWeekday(iso) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat("zh-Hant-HK", {
+  return new Intl.DateTimeFormat(WCG.intl, {
     timeZone: "Asia/Hong_Kong",
     weekday: "long",
   }).format(date);
@@ -123,7 +135,7 @@ function feeInfo(session) {
     const amount = typeof session.fee === "number" ? `HK$${session.fee.toLocaleString("en-HK")}` : "—";
     return { text: amount, kind: "paid" };
   }
-  if (session.isFree === true || session.fee === 0) return { text: "免費", kind: "free" };
+  if (session.isFree === true || session.fee === 0) return { text: WCG.t("schedule.freeFee"), kind: "free" };
   return { text: "—", kind: "unknown" };
 }
 
@@ -142,7 +154,7 @@ function renderSchedule(courses) {
     .sort((a, b) => new Date(b.start) - new Date(a.start));
 
   if (!sessions.length) {
-    scheduleBody.innerHTML = '<tr class="schedule-note"><td colspan="7">暫時未有課堂</td></tr>';
+    scheduleBody.innerHTML = `<tr class="schedule-note"><td colspan="7">${escapeHtml(WCG.t("schedule.empty"))}</td></tr>`;
     return;
   }
 
@@ -151,28 +163,28 @@ function renderSchedule(courses) {
       const person = session.instructor || {};
       const chineseName = person.chineseName || session.courseName;
       const englishName = person.englishName || (person.chineseName ? "" : session.courseEnglishName);
-      const name = [chineseName, englishName].filter(Boolean).join(" ") || "—";
+      const name = (WCG.locale === "en" ? englishName || chineseName : [chineseName, englishName].filter(Boolean).join(" ")) || "—";
       const avatar = person.avatar || session.courseAvatar;
       const avatarHtml =
         typeof avatar === "string" && avatar.startsWith("https://")
           ? `<img src="${escapeHtml(avatar)}" alt="">`
           : "";
       const slug = person.slug || session.courseSlug;
-      const profileHref = slug ? `https://wcghk.com/zh-hant/finance-courses/${encodeURIComponent(slug)}` : "";
+      const profileHref = slug ? `https://wcghk.com/${WCG.slug}/finance-courses/${encodeURIComponent(slug)}` : "";
       const identity = `${avatarHtml}${escapeHtml(name)}`;
       const whoHtml = profileHref
         ? `<a class="who-link" href="${escapeHtml(profileHref)}">${identity}</a>`
         : identity;
-      const formatLabel = session.format === "online" ? "線上" : session.format === "inPerson" ? "實體" : "—";
+      const formatLabel = session.format === "online" ? WCG.t("schedule.online") : session.format === "inPerson" ? WCG.t("schedule.room") : "—";
       const fee = feeInfo(session);
       const ended = sessionHasEnded(session);
       const buttonClass = ended ? "btn-expired" : fee.kind === "paid" ? "btn-gold" : "btn-pink";
       const link = typeof session.registrationUrl === "string" ? session.registrationUrl : "";
       const action = ended
-        ? `<button type="button" class="btn btn-sm ${buttonClass}" disabled>立即報名</button>`
+        ? `<button type="button" class="btn btn-sm ${buttonClass}" disabled>${escapeHtml(WCG.t("course.enroll"))}</button>`
         : /^https?:\/\//.test(link)
-          ? `<a class="btn btn-sm ${buttonClass}" href="${escapeHtml(link)}" target="_blank" rel="noopener">立即報名</a>`
-          : `<button type="button" class="btn btn-sm ${buttonClass}">立即報名</button>`;
+          ? `<a class="btn btn-sm ${buttonClass}" href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(WCG.t("course.enroll"))}</a>`
+          : `<button type="button" class="btn btn-sm ${buttonClass}">${escapeHtml(WCG.t("course.enroll"))}</button>`;
       const endLabel = formatClock(session.end);
       const time = endLabel ? `${formatClock(session.start)} - ${endLabel}` : formatClock(session.start) || "—";
 
@@ -190,17 +202,24 @@ function renderSchedule(courses) {
   applyScheduleFilter();
 }
 
-fetch(
-  `https://a5oezc13.api.sanity.io/v2025-12-17/data/query/prod?query=${encodeURIComponent(scheduleQuery)}`,
-)
-  .then((response) => {
-    if (!response.ok) throw new Error(String(response.status));
-    return response.json();
-  })
-  .then((payload) => renderSchedule(Array.isArray(payload.result) ? payload.result : []))
-  .catch(() => {
-    scheduleBody.innerHTML = '<tr class="schedule-note"><td colspan="7">課堂暫時未能載入</td></tr>';
-  });
+let scheduleRequest = 0;
+function loadSchedule() {
+  const request = ++scheduleRequest;
+  scheduleBody.innerHTML = `<tr class="schedule-note"><td colspan="7">${escapeHtml(WCG.t("schedule.loading"))}</td></tr>`;
+  fetch(`https://a5oezc13.api.sanity.io/v2025-12-17/data/query/prod?query=${encodeURIComponent(scheduleQuery())}`)
+    .then((response) => {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json();
+    })
+    .then((payload) => {
+      if (request !== scheduleRequest) return;
+      renderSchedule(Array.isArray(payload.result) ? payload.result : []);
+    })
+    .catch(() => {
+      if (request !== scheduleRequest) return;
+      scheduleBody.innerHTML = `<tr class="schedule-note"><td colspan="7">${escapeHtml(WCG.t("schedule.failed"))}</td></tr>`;
+    });
+}
 
 document.querySelectorAll(".faq-item").forEach((item) => {
   const button = item.querySelector(".faq-q");
@@ -214,7 +233,8 @@ const adSection = document.querySelector("#free");
 const adFrame = adSection.querySelector(".ad-frame");
 const adDots = adSection.querySelector(".ad-dots");
 
-const bannerQuery = `*[_type == "course" && language == "zh-hant" && category == "course_instructors"] | order(chineseName asc){
+function bannerQuery() {
+  return `*[_type == "course" && language == "${WCG.slug}" && category == "course_instructors"] | order(chineseName asc){
   "banners": pageBuilder[_type == "clickableBanner"]{
     autoplay,
     autoplayInterval,
@@ -227,6 +247,7 @@ const bannerQuery = `*[_type == "course" && language == "zh-hant" && category ==
     }
   }
 }`;
+}
 
 const bannerPositions = new Set([
   "bottom-left",
@@ -247,13 +268,17 @@ function bannerLink(cta) {
     return `<a class="btn btn-pill btn-lg" href="${escapeHtml(href)}"${target}>${escapeHtml(label)}</a>`;
   }
   if (href.startsWith("/")) {
-    const localized = /^\/(en|zh-hant|zh-hans)(\/|$)/.test(href) ? href : `/zh-hant${href}`;
+    const localized = /^\/(en|zh-hant|zh-hans)(\/|$)/.test(href) ? href : `/${WCG.slug}${href}`;
     return `<a class="btn btn-pill btn-lg" href="${escapeHtml(`https://wcghk.com${localized}`)}">${escapeHtml(label)}</a>`;
   }
   return "";
 }
 
+let bannerEvents = new AbortController();
 function renderBanners(courses) {
+  bannerEvents.abort();
+  bannerEvents = new AbortController();
+  const signal = bannerEvents.signal;
   const banners = courses.flatMap((course) => course.banners || []);
   const slides = banners.flatMap((banner) =>
     (banner.images || []).filter((slide) => typeof slide.image === "string" && slide.image.startsWith("https://")),
@@ -293,7 +318,7 @@ function renderBanners(courses) {
 
   if (slideNodes.length > 1) {
     adDots.innerHTML = slideNodes
-      .map((_, index) => `<button type="button" class="ad-dot${index === 0 ? " is-active" : ""}" aria-label="廣告 ${index + 1}"></button>`)
+      .map((_, index) => `<button type="button" class="ad-dot${index === 0 ? " is-active" : ""}" aria-label="${escapeHtml(WCG.t("ad.dot"))} ${index + 1}"></button>`)
       .join("");
     adDots.querySelectorAll(".ad-dot").forEach((dot, index) => {
       dot.addEventListener("click", () => show(index));
@@ -309,24 +334,40 @@ function renderBanners(courses) {
         pause();
         timer = window.setInterval(() => show(current + 1), interval);
       };
-      adSection.addEventListener("mouseenter", pause);
-      adSection.addEventListener("mouseleave", resume);
-      adSection.addEventListener("focusin", pause);
+      signal.addEventListener("abort", pause);
+      adSection.addEventListener("mouseenter", pause, { signal });
+      adSection.addEventListener("mouseleave", resume, { signal });
+      adSection.addEventListener("focusin", pause, { signal });
       adSection.addEventListener("focusout", (event) => {
         if (!adSection.contains(event.relatedTarget)) resume();
-      });
+      }, { signal });
     }
   }
 
   adSection.hidden = false;
 }
 
-fetch(
-  `https://a5oezc13.api.sanity.io/v2025-12-17/data/query/prod?query=${encodeURIComponent(bannerQuery)}`,
-)
-  .then((response) => {
-    if (!response.ok) throw new Error(String(response.status));
-    return response.json();
-  })
-  .then((payload) => renderBanners(Array.isArray(payload.result) ? payload.result : []))
-  .catch(() => {});
+let bannerRequest = 0;
+function loadBanners() {
+  const request = ++bannerRequest;
+  fetch(`https://a5oezc13.api.sanity.io/v2025-12-17/data/query/prod?query=${encodeURIComponent(bannerQuery())}`)
+    .then((response) => {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json();
+    })
+    .then((payload) => {
+      if (request !== bannerRequest) return;
+      adFrame.innerHTML = "";
+      adDots.innerHTML = "";
+      adSection.hidden = true;
+      renderBanners(Array.isArray(payload.result) ? payload.result : []);
+    })
+    .catch(() => {});
+}
+
+loadSchedule();
+loadBanners();
+document.addEventListener("wcg:lang", () => {
+  loadSchedule();
+  loadBanners();
+});

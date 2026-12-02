@@ -6,215 +6,215 @@
   <title>WCG 金融學院</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="nav">
     <div class="nav-inner">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="開啟選單">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-i18n-aria="nav.menu" aria-label="開啟選單">
         <span></span><span></span><span></span>
       </button>
       <a class="logo" href="#top">
         <img src="assets/logo.png" alt="WCG" width="94" height="45">
       </a>
       <nav class="nav-links" id="nav-menu">
-        <a href="#why">關於WCG</a>
-        <a class="nav-drop" href="https://wcghk.com/zh-hant/trading">交易 <img src="assets/chevron.svg" alt="" width="16" height="16"></a>
-        <a href="https://wcghk.com/zh-hant/market-news">市場資訊</a>
-        <a href="https://wcghk.com/zh-hant/press-release">公告</a>
-        <a href="#platform">聯絡我們</a>
+        <a href="#why"><span data-i18n="nav.about">關於WCG</span></a>
+        <a class="nav-drop" data-site-path="/trading" href="https://wcghk.com/zh-hant/trading"><span data-i18n="nav.trading">交易</span> <img src="assets/chevron.svg" alt="" width="16" height="16"></a>
+        <a data-site-path="/market-news" href="https://wcghk.com/zh-hant/market-news"><span data-i18n="nav.news">市場資訊</span></a>
+        <a data-site-path="/press-release" href="https://wcghk.com/zh-hant/press-release"><span data-i18n="nav.press">公告</span></a>
+        <a href="#platform"><span data-i18n="nav.contact">聯絡我們</span></a>
+        <div class="lang" data-i18n-aria="nav.lang" aria-label="語言">
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="zh-Hant" class="is-active" aria-pressed="true">繁</button>
+          <button type="button" data-lang="zh-Hans" aria-pressed="false">简</button>
+        </div>
       </nav>
       <div class="nav-tools">
-        <div class="lang" aria-label="語言">
-          <span class="lang-en">EN</span>
-          <span>繁</span>
-          <span>简</span>
-        </div>
         <span class="nav-rule"></span>
-        <img class="nav-user" src="assets/people.svg" alt="" width="24" height="24">
+        <a class="nav-user" href="https://clientportal.wcghk.com/regist-real" data-i18n-aria="nav.register" aria-label="立即註冊"><img src="assets/people.svg" alt="" width="24" height="24"></a>
         <span class="nav-rule nav-rule-end"></span>
-        <a class="btn btn-pill" href="https://clientportal.wcghk.com/regist-real">立即註冊</a>
+        <a class="btn btn-pill" href="https://clientportal.wcghk.com/regist-real"><span data-i18n="nav.register">立即註冊</span></a>
       </div>
     </div>
   </header>
 
   <div class="shell" id="top">
-    <section class="hero" aria-label="主視覺">
+    <section class="hero" data-i18n-aria="hero.label" aria-label="主視覺">
       <img class="hero-photo" src="assets/hero.png" alt="">
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <h1>
-          <span class="gold">掌握黃金升浪，</span>
-          <span>由實戰系統開始。</span>
+          <span class="gold" data-i18n="hero.title1">掌握黃金升浪，</span>
+          <span data-i18n="hero.title2">由實戰系統開始。</span>
         </h1>
-        <p>拒絕紙上談兵與強迫推銷。由香港註冊交易員及全職操盤手親授，涵蓋零基礎入門、非農數據市實操、K 線結構解剖到進階風控診斷。線上與實體小班兼備，助你建立有紀律的交易流程。</p>
+        <p data-i18n="hero.body">拒絕紙上談兵與強迫推銷。由香港註冊交易員及全職操盤手親授，涵蓋零基礎入門、非農數據市實操、K 線結構解剖到進階風控診斷。線上與實體小班兼備，助你建立有紀律的交易流程。</p>
         <div class="hero-actions">
-          <a class="btn btn-pill btn-lg" href="#free">免費工作坊</a>
-          <a class="btn btn-pill btn-lg btn-white" href="#schedule">所有課程時間表</a>
+          <a class="btn btn-pill btn-lg" href="#free"><span data-i18n="hero.free">免費工作坊</span></a>
+          <a class="btn btn-pill btn-lg btn-white" href="#schedule"><span data-i18n="hero.times">所有課程時間表</span></a>
         </div>
-        <p class="hero-note">課堂以市場教育及技術交流為主 · 不構成投資建議</p>
+        <p class="hero-note" data-i18n="hero.note">課堂以市場教育及技術交流為主 · 不構成投資建議</p>
       </div>
     </section>
 
     <aside class="focus">
       <div class="focus-head">
-        <h2>近期焦點課堂</h2>
-        <a href="#schedule">快速瀏覽 <img src="assets/arrow-up-right.svg" alt="" width="12" height="12"></a>
+        <h2 data-i18n="focus.title">近期焦點課堂</h2>
+        <a href="#schedule"><span data-i18n="focus.more">快速瀏覽</span> <img src="assets/arrow-up-right.svg" alt="" width="12" height="12"></a>
       </div>
       <ol>
         <li>
           <span class="num">01</span>
-          <span><strong>黃金入門體驗坊</strong><small>初階 · 90 分鐘 · 免費</small></span>
+          <span><strong data-i18n="focus.1">黃金入門體驗坊</strong><small data-i18n="focus.1m">初階 · 90 分鐘 · 免費</small></span>
         </li>
         <li>
           <span class="num">02</span>
-          <span><strong>數據市 30 分鐘 &amp; 非農夜</strong><small>中階 · Zoom 直播 · 免費</small></span>
+          <span><strong data-i18n="focus.2">數據市 30 分鐘 &amp; 非農夜</strong><small data-i18n="focus.2m">中階 · Zoom 直播 · 免費</small></span>
         </li>
         <li>
           <span class="num">03</span>
-          <span><strong>黃金交易策略實戰課程</strong><small>進階 · TC Sir 主講</small></span>
+          <span><strong data-i18n="focus.3">黃金交易策略實戰課程</strong><small data-i18n="focus.3m">進階 · TC Sir 主講</small></span>
         </li>
       </ol>
     </aside>
 
-    <section class="stats" aria-label="重點數字">
+    <section class="stats" data-i18n-aria="stats.label" aria-label="重點數字">
       <div class="stat">
-        <p class="stat-num gold"><b>10</b><span>個</span></p>
-        <p>主題實戰工作坊</p>
+        <p class="stat-num gold"><b>10</b><span data-i18n="stats.1u">個</span></p>
+        <p data-i18n="stats.1">主題實戰工作坊</p>
       </div>
       <span class="stat-line"></span>
       <div class="stat">
-        <p class="stat-num gold"><b>3</b><span>個</span></p>
-        <p>課程難度</p>
+        <p class="stat-num gold"><b>3</b><span data-i18n="stats.2u">個</span></p>
+        <p data-i18n="stats.2">課程難度</p>
       </div>
       <span class="stat-line"></span>
       <div class="stat">
-        <p class="stat-num gold"><b>6</b><span>個</span></p>
-        <p>免費入場體驗</p>
+        <p class="stat-num gold"><b>6</b><span data-i18n="stats.3u">個</span></p>
+        <p data-i18n="stats.3">免費入場體驗</p>
       </div>
       <span class="stat-line"></span>
       <div class="stat">
-        <p class="stat-num gold"><b>12</b><span>號</span></p>
-        <p>香港黃金交易所行員</p>
+        <p class="stat-num gold"><b>12</b><span data-i18n="stats.4u">號</span></p>
+        <p data-i18n="stats.4">香港黃金交易所行員</p>
       </div>
     </section>
 
     <section class="section" id="why">
       <header class="section-head">
-        <h2 class="gold">WCG 工作坊點樣幫你建立交易系統？</h2>
-        <p>每個工作坊均按「情境 ➔ 判斷 ➔ 執行 ➔ 覆盤」四步設計，純粹技術拆解，配合即場圖表練習。</p>
+        <h2 class="gold" data-i18n="why.title">WCG 工作坊點樣幫你建立交易系統？</h2>
+        <p data-i18n="why.lead">每個工作坊均按「情境 ➔ 判斷 ➔ 執行 ➔ 覆盤」四步設計，純粹技術拆解，配合即場圖表練習。</p>
       </header>
       <div class="reason-grid">
         <article>
           <img src="assets/icon-shield.svg" alt="" width="42" height="42">
-          <h3>香港持牌行員・權威可靠</h3>
-          <p>WCG 文傳金業為香港黃金交易所 AA 類 012 號行員及海關貴金屬 A 類註冊商。</p>
+          <h3 data-i18n="why.1t">香港持牌行員・權威可靠</h3>
+          <p data-i18n="why.1b">WCG 文傳金業為香港黃金交易所 AA 類 012 號行員及海關貴金屬 A 類註冊商。</p>
         </article>
         <article>
           <img src="assets/icon-share.svg" alt="" width="42" height="42">
-          <h3>純粹技術分享・零強行銷</h3>
-          <p>專注市場邏輯、進場條件與風險控制，不設強迫推銷、不派買賣號碼或承諾回報。</p>
+          <h3 data-i18n="why.2t">純粹技術分享・零強行銷</h3>
+          <p data-i18n="why.2b">專注市場邏輯、進場條件與風險控制，不設強迫推銷、不派買賣號碼或承諾回報。</p>
         </article>
         <article>
           <img src="assets/icon-users.svg" alt="" width="42" height="42">
-          <h3>小班互動實操</h3>
-          <p>每堂設即場 K 線判斷題、數據市 Checklist 推演或模擬盤落單練習。</p>
+          <h3 data-i18n="why.3t">小班互動實操</h3>
+          <p data-i18n="why.3b">每堂設即場 K 線判斷題、數據市 Checklist 推演或模擬盤落單練習。</p>
         </article>
         <article>
           <img src="assets/icon-presentation.svg" alt="" width="42" height="42">
-          <h3>免費課堂重溫・實戰工具包</h3>
-          <p>指定系統課程提供課堂錄影重溫，並附送速查卡、Checklist 及交易工具。</p>
+          <h3 data-i18n="why.4t">免費課堂重溫・實戰工具包</h3>
+          <p data-i18n="why.4b">指定系統課程提供課堂錄影重溫，並附送速查卡、Checklist 及交易工具。</p>
         </article>
       </div>
     </section>
 
     <section class="section" id="compare">
       <header class="section-head">
-        <h2 class="gold">點解選擇 WCG？一表睇清分別</h2>
-        <p>將教學方式、實用程度、導師資歷及課後支援放在同一個比較框架。</p>
+        <h2 class="gold" data-i18n="compare.title">點解選擇 WCG？一表睇清分別</h2>
+        <p data-i18n="compare.lead">將教學方式、實用程度、導師資歷及課後支援放在同一個比較框架。</p>
       </header>
-      <p class="compare-hint">向右滑動，比較其他選擇</p>
+      <p class="compare-hint" data-i18n="compare.hint">向右滑動，比較其他選擇</p>
       <div class="compare">
         <div class="compare-col compare-labels">
           <div class="compare-h"></div>
-          <p>銷售氣氛</p>
-          <p>資訊實用度</p>
-          <p>課後重溫與教材</p>
-          <p>導師資歷</p>
-          <p>收費與價值</p>
+          <p data-i18n="compare.r1">銷售氣氛</p>
+          <p data-i18n="compare.r2">資訊實用度</p>
+          <p data-i18n="compare.r3">課後重溫與教材</p>
+          <p data-i18n="compare.r4">導師資歷</p>
+          <p data-i18n="compare.r5">收費與價值</p>
         </div>
         <div class="compare-scroll">
         <div class="compare-col compare-wcg">
-          <h3>WCG 金融學院</h3>
-          <p>零強迫銷售 · 純粹技術分享</p>
-          <p>手把手實操：結構、ATR 止損及倉位計算</p>
-          <p>指定課程重溫、速查卡及 Checklist</p>
-          <p>註冊交易員及全職操盤手親授</p>
-          <p>6 大免費工作坊及 WCG 贊助進階班</p>
+          <h3 data-i18n="compare.wcg">WCG 金融學院</h3>
+          <p data-i18n="compare.w1">零強迫銷售 · 純粹技術分享</p>
+          <p data-i18n="compare.w2">手把手實操：結構、ATR 止損及倉位計算</p>
+          <p data-i18n="compare.w3">指定課程重溫、速查卡及 Checklist</p>
+          <p data-i18n="compare.w4">註冊交易員及全職操盤手親授</p>
+          <p data-i18n="compare.w5">6 大免費工作坊及 WCG 贊助進階班</p>
         </div>
         <div class="compare-col">
-          <h3>坊間一般財商講座</h3>
-          <p>講座後推銷高價課程</p>
-          <p>偏重理論，欠缺實盤執行</p>
-          <p>一次性講座，缺乏重溫</p>
-          <p>資歷及監管背景未必清晰</p>
-          <p>課程費用可達 HK$10,000–50,000+</p>
+          <h3 data-i18n="compare.a">坊間一般財商講座</h3>
+          <p data-i18n="compare.a1">講座後推銷高價課程</p>
+          <p data-i18n="compare.a2">偏重理論，欠缺實盤執行</p>
+          <p data-i18n="compare.a3">一次性講座，缺乏重溫</p>
+          <p data-i18n="compare.a4">資歷及監管背景未必清晰</p>
+          <p data-i18n="compare.a5">課程費用可達 HK$10,000–50,000+</p>
         </div>
         <div class="compare-col">
-          <h3>網上碎片化免費片 / 喊單群</h3>
-          <p>以「跟單必賺」誘導入金</p>
-          <p>指標零散，數據市容易失去方向</p>
-          <p>無系統講義及專業支援</p>
-          <p>匿名 KOL，缺乏機構背景</p>
-          <p>表面免費，收費模式未必透明</p>
+          <h3 data-i18n="compare.b">網上碎片化免費片 / 喊單群</h3>
+          <p data-i18n="compare.b1">以「跟單必賺」誘導入金</p>
+          <p data-i18n="compare.b2">指標零散，數據市容易失去方向</p>
+          <p data-i18n="compare.b3">無系統講義及專業支援</p>
+          <p data-i18n="compare.b4">匿名 KOL，缺乏機構背景</p>
+          <p data-i18n="compare.b5">表面免費，收費模式未必透明</p>
         </div>
         </div>
       </div>
     </section>
 
     <section class="section ad-section" id="free" hidden>
-      <div class="ad-frame" aria-roledescription="carousel" aria-label="導師廣告欄"></div>
+      <div class="ad-frame" aria-roledescription="carousel" data-i18n-aria="ad.label" aria-label="導師廣告欄"></div>
       <div class="ad-dots"></div>
     </section>
 
     <section class="section" id="advanced">
       <header class="section-head">
-        <h2 class="gold">實戰進階課程</h2>
-        <p>系統化學習與專題訓練，按需要選擇適合自己的進階方向。</p>
+        <h2 class="gold" data-i18n="advanced.title">實戰進階課程</h2>
+        <p data-i18n="advanced.lead">系統化學習與專題訓練，按需要選擇適合自己的進階方向。</p>
       </header>
       <div class="advanced-grid">
         <article class="advanced">
-          <div class="card-title"><h3>黃金交易系統新手班</h3><span class="level">初階</span></div>
-          <img class="poster" src="assets/course-poster.png" alt="黃金交易系統新手班">
+          <div class="card-title"><h3 data-i18n="course.title">黃金交易系統新手班</h3><span class="level" data-i18n="course.level">初階</span></div>
+          <img class="poster" src="assets/course-poster.png" alt="黃金交易系統新手班" data-i18n-aria="course.alt">
           <ul class="two">
-            <li>倉位管理、交易紀律、每日準備及盤後覆盤</li>
-            <li>合約成本與美元、通脹、央行宏觀驅動</li>
-            <li>K 線市場結構、支持阻力與進出場計劃</li>
+            <li data-i18n="course.1">倉位管理、交易紀律、每日準備及盤後覆盤</li>
+            <li data-i18n="course.2">合約成本與美元、通脹、央行宏觀驅動</li>
+            <li data-i18n="course.3">K 線市場結構、支持阻力與進出場計劃</li>
           </ul>
-          <p class="meta"><img src="assets/icon-timer.svg" alt="" width="12" height="12">每週一堂 × 6 星期 (高清影片重溫)</p>
+          <p class="meta"><img src="assets/icon-timer.svg" alt="" width="12" height="12"><span data-i18n="course.meta">每週一堂 × 6 星期 (高清影片重溫)</span></p>
           <div class="advanced-foot">
             <p class="price">HK$1,388</p>
             <div class="card-actions">
-              <button type="button" class="btn btn-navy">課程詳情</button>
-              <button type="button" class="btn btn-pink">立即報名</button>
+              <button type="button" class="btn btn-navy"><span data-i18n="course.details">課程詳情</span></button>
+              <button type="button" class="btn btn-pink"><span data-i18n="course.enroll">立即報名</span></button>
             </div>
           </div>
         </article>
         <article class="advanced">
-          <div class="card-title"><h3>黃金交易系統新手班</h3><span class="level">初階</span></div>
-          <img class="poster" src="assets/course-poster.png" alt="黃金交易系統新手班">
+          <div class="card-title"><h3 data-i18n="course.title">黃金交易系統新手班</h3><span class="level" data-i18n="course.level">初階</span></div>
+          <img class="poster" src="assets/course-poster.png" alt="黃金交易系統新手班" data-i18n-aria="course.alt">
           <ul class="two">
-            <li>倉位管理、交易紀律、每日準備及盤後覆盤</li>
-            <li>合約成本與美元、通脹、央行宏觀驅動</li>
-            <li>K 線市場結構、支持阻力與進出場計劃</li>
+            <li data-i18n="course.1">倉位管理、交易紀律、每日準備及盤後覆盤</li>
+            <li data-i18n="course.2">合約成本與美元、通脹、央行宏觀驅動</li>
+            <li data-i18n="course.3">K 線市場結構、支持阻力與進出場計劃</li>
           </ul>
-          <p class="meta"><img src="assets/icon-timer.svg" alt="" width="12" height="12">每週一堂 × 6 星期 (高清影片重溫)</p>
+          <p class="meta"><img src="assets/icon-timer.svg" alt="" width="12" height="12"><span data-i18n="course.meta">每週一堂 × 6 星期 (高清影片重溫)</span></p>
           <div class="advanced-foot">
             <p class="price">HK$1,388</p>
             <div class="card-actions">
-              <button type="button" class="btn btn-navy">課程詳情</button>
-              <button type="button" class="btn btn-pink">立即報名</button>
+              <button type="button" class="btn btn-navy"><span data-i18n="course.details">課程詳情</span></button>
+              <button type="button" class="btn btn-pink"><span data-i18n="course.enroll">立即報名</span></button>
             </div>
           </div>
         </article>
@@ -223,32 +223,32 @@
 
     <section class="section" id="tutors">
       <header class="section-head">
-        <h2 class="gold">星級導師・實戰經驗分享</h2>
-        <p>由市場分析、平台實操到全職交易策略，按專長帶領不同課程。</p>
+        <h2 class="gold" data-i18n="tutors.title">星級導師・實戰經驗分享</h2>
+        <p data-i18n="tutors.lead">由市場分析、平台實操到全職交易策略，按專長帶領不同課程。</p>
       </header>
       <div class="tutor-grid">
         <article class="tutor">
           <div class="tutor-photo leo"><img src="assets/tutor-leo.png" alt=""></div>
           <div class="tutor-copy">
-            <p>金融投資導師 · 圖表分析教育者</p>
+            <p data-i18n="tutor.leo">金融投資導師 · 圖表分析教育者</p>
             <h3>劉浩林 LEO LAU</h3>
-            <div class="tags"><span>圖表結構</span><span>交易風控</span></div>
+            <div class="tags"><span data-i18n="tutor.leo1">圖表結構</span><span data-i18n="tutor.leo2">交易風控</span></div>
           </div>
         </article>
         <article class="tutor">
           <div class="tutor-photo wayno"><img src="assets/tutor-wayno.png" alt=""></div>
           <div class="tutor-copy">
-            <p>WCG 黃金分析師 · 註冊交易員</p>
+            <p data-i18n="tutor.wayno">WCG 黃金分析師 · 註冊交易員</p>
             <h3>張思凱 WAYNO</h3>
-            <div class="tags"><span>宏觀分析</span><span>平台實操</span><span>市場展望</span></div>
+            <div class="tags"><span data-i18n="tutor.wayno1">宏觀分析</span><span data-i18n="tutor.wayno2">平台實操</span><span data-i18n="tutor.wayno3">市場展望</span></div>
           </div>
         </article>
         <article class="tutor">
           <div class="tutor-photo tc"><img src="assets/tutor-tc.png" alt=""></div>
           <div class="tutor-copy">
-            <p>特邀實戰導師 · 全職黃金及指數交易員</p>
+            <p data-i18n="tutor.tc">特邀實戰導師 · 全職黃金及指數交易員</p>
             <h3>TC SIR</h3>
-            <div class="tags"><span>日內交易</span><span>指標應用</span><span>實戰策略</span></div>
+            <div class="tags"><span data-i18n="tutor.tc1">日內交易</span><span data-i18n="tutor.tc2">指標應用</span><span data-i18n="tutor.tc3">實戰策略</span></div>
           </div>
         </article>
       </div>
@@ -256,37 +256,37 @@
 
     <section class="section" id="benefits">
       <header class="section-head">
-        <h2 class="gold">報名學員專屬福利</h2>
-        <p>完成課程報名，解鎖教材、社群及指定活動禮遇。</p>
+        <h2 class="gold" data-i18n="benefits.title">報名學員專屬福利</h2>
+        <p data-i18n="benefits.lead">完成課程報名，解鎖教材、社群及指定活動禮遇。</p>
       </header>
       <div class="benefit-layout">
         <div class="benefit-list">
           <article>
             <img src="assets/icon-gift.svg" alt="" width="36" height="36">
             <div>
-              <h3>指定實體課出席禮</h3>
-              <p>出席指定線下課程或見面會並完成問卷，可獲 999 足金金牌仔乙枚或超市現金禮券。</p>
+              <h3 data-i18n="benefit.1t">指定實體課出席禮</h3>
+              <p data-i18n="benefit.1b">出席指定線下課程或見面會並完成問卷，可獲 999 足金金牌仔乙枚或超市現金禮券。</p>
             </div>
           </article>
           <article>
             <img src="assets/icon-notebook.svg" alt="" width="36" height="36">
             <div>
-              <h3>免費交易工具包</h3>
-              <p>領取課堂速查卡、Excel 自動倉位風險計算表及《WCG 季度黃金市場報告》PDF。</p>
+              <h3 data-i18n="benefit.2t">免費交易工具包</h3>
+              <p data-i18n="benefit.2b">領取課堂速查卡、Excel 自動倉位風險計算表及《WCG 季度黃金市場報告》PDF。</p>
             </div>
           </article>
           <article>
             <img src="assets/icon-messages.svg" alt="" width="36" height="36">
             <div>
-              <h3>WCG 財金共學群</h3>
-              <p>加入共學群接收黃金市場早報、關鍵支持阻力位拆解及課程優先留位資訊。</p>
+              <h3 data-i18n="benefit.3t">WCG 財金共學群</h3>
+              <p data-i18n="benefit.3b">加入共學群接收黃金市場早報、關鍵支持阻力位拆解及課程優先留位資訊。</p>
             </div>
           </article>
           <article>
             <img src="assets/icon-rocket.svg" alt="" width="36" height="36">
             <div>
-              <h3>$0 門檻升級 WCG PLUS</h3>
-              <p>學員專屬開戶優惠，豁免原需 US$10,000 的專業帳戶門檻，並享指定交易優惠。</p>
+              <h3 data-i18n="benefit.4t">$0 門檻升級 WCG PLUS</h3>
+              <p data-i18n="benefit.4b">學員專屬開戶優惠，豁免原需 US$10,000 的專業帳戶門檻，並享指定交易優惠。</p>
             </div>
           </article>
         </div>
@@ -296,29 +296,29 @@
 
     <section class="section" id="schedule">
       <header class="section-head">
-        <h2 class="gold">WCG 黃金交易課堂一覽表</h2>
-        <p>揀好課程，即可透過對應官方報名表留位。課程日期及實際名額以最新公布為準。</p>
+        <h2 class="gold" data-i18n="schedule.title">WCG 黃金交易課堂一覽表</h2>
+        <p data-i18n="schedule.lead">揀好課程，即可透過對應官方報名表留位。課程日期及實際名額以最新公布為準。</p>
       </header>
       <div class="filters" role="tablist">
-        <button type="button" class="filter is-active" data-filter="all">全部課程</button>
-        <button type="button" class="filter" data-filter="free">免費工作坊</button>
-        <button type="button" class="filter" data-filter="paid">收費課程</button>
+        <button type="button" class="filter is-active" data-filter="all"><span data-i18n="schedule.all">全部課程</span></button>
+        <button type="button" class="filter" data-filter="free"><span data-i18n="schedule.free">免費工作坊</span></button>
+        <button type="button" class="filter" data-filter="paid"><span data-i18n="schedule.paid">收費課程</span></button>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>課程名稱</th>
-              <th>日期</th>
-              <th>時間</th>
-              <th>形式</th>
-              <th>主講導師</th>
-              <th>費用</th>
-              <th>報名</th>
+              <th data-i18n="schedule.h1">課程名稱</th>
+              <th data-i18n="schedule.h2">日期</th>
+              <th data-i18n="schedule.h3">時間</th>
+              <th data-i18n="schedule.h4">形式</th>
+              <th data-i18n="schedule.h5">主講導師</th>
+              <th data-i18n="schedule.h6">費用</th>
+              <th data-i18n="schedule.h7">報名</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="schedule-note"><td colspan="7">正在載入課堂…</td></tr>
+            <tr class="schedule-note"><td colspan="7" data-i18n="schedule.loading">正在載入課堂…</td></tr>
           </tbody>
         </table>
       </div>
@@ -326,39 +326,39 @@
 
     <section class="section" id="stories">
       <header class="section-head">
-        <h2 class="gold">學員分享與課堂花絮</h2>
-        <p>從初次接觸平台到理解風控流程，記錄不同階段的學習體驗。</p>
+        <h2 class="gold" data-i18n="stories.title">學員分享與課堂花絮</h2>
+        <p data-i18n="stories.lead">從初次接觸平台到理解風控流程，記錄不同階段的學習體驗。</p>
       </header>
       <div class="story-layout">
         <div class="quotes">
           <article>
-            <span>新手體驗</span>
-            <p>「以前睇完網上免費片都唔敢落單。參加平台實操坊後，開始理解模擬盤操作、止損設定同出手計劃表。」</p>
+            <span data-i18n="story.1k">新手體驗</span>
+            <p data-i18n="story.1">「以前睇完網上免費片都唔敢落單。參加平台實操坊後，開始理解模擬盤操作、止損設定同出手計劃表。」</p>
             <small>Raymond L. · 工程師</small>
           </article>
           <article>
-            <span>數據市學習</span>
-            <p>「學識先制定情境，再等確認窗口，唔再只係見到市場郁就急住追價。」</p>
+            <span data-i18n="story.2k">數據市學習</span>
+            <p data-i18n="story.2">「學識先制定情境，再等確認窗口，唔再只係見到市場郁就急住追價。」</p>
             <small>Connie C. · 會計主任</small>
           </article>
           <article>
-            <span>付款課程體驗</span>
-            <p>「重新整理交易策略，學識根據市場走勢制定交易計劃。」</p>
+            <span data-i18n="story.3k">付款課程體驗</span>
+            <p data-i18n="story.3">「重新整理交易策略，學識根據市場走勢制定交易計劃。」</p>
             <small>Ray P. · 設計師</small>
           </article>
         </div>
         <div class="story-photos">
           <figure class="story-main">
-            <img src="assets/photo-event.png" alt="觀塘 The Wave 黃金展望會">
-            <figcaption><small>觀塘 The Wave</small><strong>黃金展望會</strong></figcaption>
+            <img src="assets/photo-event.png" alt="觀塘 The Wave 黃金展望會" data-i18n-aria="photo.1a">
+            <figcaption><small data-i18n="photo.1s">觀塘 The Wave</small><strong data-i18n="photo.1t">黃金展望會</strong></figcaption>
           </figure>
           <figure>
-            <img src="assets/photo-chart.png" alt="大螢幕 XAUUSD 圖表拆解">
-            <figcaption><small>大螢幕 XAUUSD</small><strong>圖表拆解</strong></figcaption>
+            <img src="assets/photo-chart.png" alt="大螢幕 XAUUSD 圖表拆解" data-i18n-aria="photo.2a">
+            <figcaption><small data-i18n="photo.2s">大螢幕 XAUUSD</small><strong data-i18n="photo.2t">圖表拆解</strong></figcaption>
           </figure>
           <figure>
-            <img src="assets/photo-class.png" alt="九龍灣教學室 平台實操">
-            <figcaption><small>九龍灣教學室</small><strong>平台實操</strong></figcaption>
+            <img src="assets/photo-class.png" alt="九龍灣教學室 平台實操" data-i18n-aria="photo.3a">
+            <figcaption><small data-i18n="photo.3s">九龍灣教學室</small><strong data-i18n="photo.3t">平台實操</strong></figcaption>
           </figure>
         </div>
       </div>
@@ -366,70 +366,71 @@
 
     <section class="section platform" id="platform">
       <div class="platform-copy">
-        <h2><span>學識實戰技術，</span><span class="gold">更要頂級平台配合。</span></h2>
-        <p>金融學院學員可了解 WCG PLUS 專業帳戶開戶優惠。WCG 文傳金業為香港黃金交易所（HKGX）12 號行員，及香港海關貴金屬 A 類註冊商。</p>
+        <h2><span data-i18n="platform.1">學識實戰技術，</span><span class="gold" data-i18n="platform.2">更要頂級平台配合。</span></h2>
+        <p data-i18n="platform.body">金融學院學員可了解 WCG PLUS 專業帳戶開戶優惠。WCG 文傳金業為香港黃金交易所（HKGX）12 號行員，及香港海關貴金屬 A 類註冊商。</p>
         <div class="platform-actions">
-          <a class="btn btn-pill btn-lg" href="https://clientportal.wcghk.com/regist-real">立即開戶</a>
-          <a class="btn btn-pill btn-lg btn-wa" href="https://api.whatsapp.com/send/?phone=85238963609&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener"><img src="assets/icon-whatsapp.svg" alt="" width="20" height="20">立即 WhatsApp 查詢</a>
+          <a class="btn btn-pill btn-lg" href="https://clientportal.wcghk.com/regist-real"><span data-i18n="platform.open">立即開戶</span></a>
+          <a class="btn btn-pill btn-lg btn-wa" href="https://api.whatsapp.com/send/?phone=85238963609&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener"><img src="assets/icon-whatsapp.svg" alt="" width="20" height="20"><span data-i18n="platform.wa">立即 WhatsApp 查詢</span></a>
         </div>
-        <small>優惠資格、交易成本、開戶安排及服務條款以官方最新公布為準。</small>
+        <small data-i18n="platform.note">優惠資格、交易成本、開戶安排及服務條款以官方最新公布為準。</small>
       </div>
       <div class="feature-grid">
         <article>
-          <h3>點對點 極速存取</h3>
-          <p>支援 轉數快 FPS 及多種方式，資金調動靈活。</p>
+          <h3 data-i18n="feat.1t">點對點 極速存取</h3>
+          <p data-i18n="feat.1b">支援 轉數快 FPS 及多種方式，資金調動靈活。</p>
         </article>
         <article>
-          <h3>負餘額保護</h3>
-          <p>風險可控，最大損失僅限本金，安心交易。</p>
+          <h3 data-i18n="feat.2t">負餘額保護</h3>
+          <p data-i18n="feat.2b">風險可控，最大損失僅限本金，安心交易。</p>
         </article>
         <article>
-          <h3>1:500 靈活槓桿</h3>
-          <p>按需自選槓桿，小資金撬動大行情。</p>
+          <h3 data-i18n="feat.3t">1:500 靈活槓桿</h3>
+          <p data-i18n="feat.3b">按需自選槓桿，小資金撬動大行情。</p>
         </article>
         <article>
-          <h3>$0 佣金 + 極低點差</h3>
-          <p>真正 0 佣，平均點差 0.25，成本更低。</p>
+          <h3 data-i18n="feat.4t">$0 佣金 + 極低點差</h3>
+          <p data-i18n="feat.4b">真正 0 佣，平均點差 0.25，成本更低。</p>
         </article>
       </div>
     </section>
 
     <section class="section" id="faq">
       <header class="section-head">
-        <h2 class="gold">常見問題</h2>
+        <h2 class="gold" data-i18n="faq.title">常見問題</h2>
       </header>
       <div class="faq">
         <article class="faq-item is-open">
           <button type="button" class="faq-q" aria-expanded="true">
-            <span>1. 完全未接觸過黃金交易，應該報邊堂先？</span>
+            <span data-i18n="faq.1q">1. 完全未接觸過黃金交易，應該報邊堂先？</span>
             <img src="assets/icon-chevron-faq.svg" alt="" width="24" height="24">
           </button>
-          <p>建議先免費報名《01 黃金入門體驗坊》及《03 交易平台實操坊》，無需任何經驗或開戶，先了解報價、點差與模擬盤落單，再按需要報讀《02 XAUUSD 六堂新手班》。</p>
+          <p data-i18n="faq.1a">建議先免費報名《01 黃金入門體驗坊》及《03 交易平台實操坊》，無需任何經驗或開戶，先了解報價、點差與模擬盤落單，再按需要報讀《02 XAUUSD 六堂新手班》。</p>
         </article>
         <article class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">
-            <span>2. 參加免費工作坊真係完全無推銷（Hard Sell）？</span>
+            <span data-i18n="faq.2q">2. 參加免費工作坊真係完全無推銷（Hard Sell）？</span>
             <img src="assets/icon-chevron-faq.svg" alt="" width="24" height="24">
           </button>
-          <p>課堂以市場技術分享及風險教育為主，不設強迫推銷或代客操盤。學員可按個人需要自行決定是否參加其他課程或了解平台服務。</p>
+          <p data-i18n="faq.2a">課堂以市場技術分享及風險教育為主，不設強迫推銷或代客操盤。學員可按個人需要自行決定是否參加其他課程或了解平台服務。</p>
         </article>
         <article class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">
-            <span>3. 如果報名後臨時有事缺席，有冇免費課程重溫？</span>
+            <span data-i18n="faq.3q">3. 如果報名後臨時有事缺席，有冇免費課程重溫？</span>
             <img src="assets/icon-chevron-faq.svg" alt="" width="24" height="24">
           </button>
-          <p>《XAUUSD 黃金交易新手班（六堂）》及指定線上工作坊提供課堂錄影重溫安排，實際適用課程及觀看期限以課程公布為準。</p>
+          <p data-i18n="faq.3a">《XAUUSD 黃金交易新手班（六堂）》及指定線上工作坊提供課堂錄影重溫安排，實際適用課程及觀看期限以課程公布為準。</p>
         </article>
         <article class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">
-            <span>4. 如何領取「$0 門檻升級 WCG PLUS 帳戶」學員優惠？</span>
+            <span data-i18n="faq.4q">4. 如何領取「$0 門檻升級 WCG PLUS 帳戶」學員優惠？</span>
             <img src="assets/icon-chevron-faq.svg" alt="" width="24" height="24">
           </button>
-          <p>透過本頁專屬開戶連結完成手機註冊，系統按活動資格及條款處理相關優惠。開戶門檻、佣金、回贈及點差安排請以正式條款為準。</p>
+          <p data-i18n="faq.4a">透過本頁專屬開戶連結完成手機註冊，系統按活動資格及條款處理相關優惠。開戶門檻、佣金、回贈及點差安排請以正式條款為準。</p>
         </article>
       </div>
     </section>
   </div>
+  <script src="i18n.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
