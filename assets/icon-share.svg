@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lucide Icon / Share2">
+<path id="Vector" d="M15.0327 23.6425L26.9852 30.6075M26.9677 11.3925L15.0327 18.3575M36.75 8.75C36.75 11.6495 34.3995 14 31.5 14C28.6005 14 26.25 11.6495 26.25 8.75C26.25 5.85051 28.6005 3.5 31.5 3.5C34.3995 3.5 36.75 5.85051 36.75 8.75ZM15.75 21C15.75 23.8995 13.3995 26.25 10.5 26.25C7.60051 26.25 5.25 23.8995 5.25 21C5.25 18.1005 7.60051 15.75 10.5 15.75C13.3995 15.75 15.75 18.1005 15.75 21ZM36.75 33.25C36.75 36.1495 34.3995 38.5 31.5 38.5C28.6005 38.5 26.25 36.1495 26.25 33.25C26.25 30.3505 28.6005 28 31.5 28C34.3995 28 36.75 30.3505 36.75 33.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_14)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_14" x1="5.25" y1="21" x2="36.75" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E4AF71"/>
+<stop offset="0.5" stop-color="#FFD589"/>
+<stop offset="1" stop-color="#FFE8C7"/>
+</linearGradient>
+</defs>
+</svg>
