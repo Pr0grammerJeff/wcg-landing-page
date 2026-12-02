@@ -20,9 +20,9 @@
       </a>
       <nav class="nav-links" id="nav-menu">
         <a href="#why">關於WCG</a>
-        <button class="nav-drop" type="button">交易 <img src="assets/chevron.svg" alt="" width="16" height="16"></button>
-        <button type="button">市場資訊</button>
-        <button type="button">公告</button>
+        <a class="nav-drop" href="https://wcghk.com/zh-hant/trading">交易 <img src="assets/chevron.svg" alt="" width="16" height="16"></a>
+        <a href="https://wcghk.com/zh-hant/market-news">市場資訊</a>
+        <a href="https://wcghk.com/zh-hant/press-release">公告</a>
         <a href="#platform">聯絡我們</a>
       </nav>
       <div class="nav-tools">
@@ -34,7 +34,7 @@
         <span class="nav-rule"></span>
         <img class="nav-user" src="assets/people.svg" alt="" width="24" height="24">
         <span class="nav-rule nav-rule-end"></span>
-        <button class="btn btn-pill" type="button">立即註冊</button>
+        <a class="btn btn-pill" href="https://clientportal.wcghk.com/regist-real">立即註冊</a>
       </div>
     </div>
   </header>
@@ -134,8 +134,9 @@
         <h2 class="gold">點解選擇 WCG？一表睇清分別</h2>
         <p>將教學方式、實用程度、導師資歷及課後支援放在同一個比較框架。</p>
       </header>
+      <p class="compare-hint">向右滑動，比較其他選擇</p>
       <div class="compare">
-        <div class="compare-col">
+        <div class="compare-col compare-labels">
           <div class="compare-h"></div>
           <p>銷售氣氛</p>
           <p>資訊實用度</p>
@@ -143,6 +144,7 @@
           <p>導師資歷</p>
           <p>收費與價值</p>
         </div>
+        <div class="compare-scroll">
         <div class="compare-col compare-wcg">
           <h3>WCG 金融學院</h3>
           <p>零強迫銷售 · 純粹技術分享</p>
@@ -167,58 +169,13 @@
           <p>匿名 KOL，缺乏機構背景</p>
           <p>表面免費，收費模式未必透明</p>
         </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="free">
-      <header class="section-head">
-        <h2 class="gold">免費實戰工作坊</h2>
-        <p>由入門到市場情境演練，先體驗、再選擇適合自己的學習路徑。</p>
-      </header>
-      <div class="workshop-grid">
-        <article class="workshop">
-          <div class="card-title"><h3>黃金入門體驗坊</h3><span class="level">初階</span></div>
-          <p class="card-desc">金價點解會升會跌？90 分鐘由零睇明黃金市場運作。</p>
-          <ul>
-            <li>黃金報價、點差、合約及交易時間</li>
-            <li>美元、利率、避險情緒三大推手</li>
-            <li>新手常見錯誤及避錯方法</li>
-          </ul>
-          <p class="meta"><img src="assets/icon-timer.svg" alt="" width="12" height="12">90 分鐘 · 線上 Zoom · 附操作圖解</p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-navy">課程詳情</button>
-            <button type="button" class="btn btn-pink">免費報名</button>
-          </div>
-        </article>
-        <article class="workshop">
-          <div class="card-title"><h3>黃金入門體驗坊</h3><span class="level">中階</span></div>
-          <p class="card-desc">金價點解會升會跌？90 分鐘由零睇明黃金市場運作。</p>
-          <ul>
-            <li>黃金報價、點差、合約及交易時間</li>
-            <li>美元、利率、避險情緒三大推手</li>
-            <li>新手常見錯誤及避錯方法</li>
-          </ul>
-          <p class="meta"><img src="assets/icon-timer.svg" alt="" width="12" height="12">90 分鐘 · 線上 Zoom · 附操作圖解</p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-navy">課程詳情</button>
-            <button type="button" class="btn btn-pink">免費報名</button>
-          </div>
-        </article>
-        <article class="workshop">
-          <div class="card-title"><h3>黃金入門體驗坊</h3><span class="level">高階</span></div>
-          <p class="card-desc">金價點解會升會跌？90 分鐘由零睇明黃金市場運作。</p>
-          <ul>
-            <li>黃金報價、點差、合約及交易時間</li>
-            <li>美元、利率、避險情緒三大推手</li>
-            <li>新手常見錯誤及避錯方法</li>
-          </ul>
-          <p class="meta"><img src="assets/icon-timer.svg" alt="" width="12" height="12">90 分鐘 · 線上 Zoom · 附操作圖解</p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-navy">課程詳情</button>
-            <button type="button" class="btn btn-pink">免費報名</button>
-          </div>
-        </article>
-      </div>
+    <section class="section ad-section" id="free" hidden>
+      <div class="ad-frame" aria-roledescription="carousel" aria-label="導師廣告欄"></div>
+      <div class="ad-dots"></div>
     </section>
 
     <section class="section" id="advanced">
@@ -361,78 +318,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-kind="free">
-              <td>黃金入門體驗坊（初階）</td>
-              <td>2026年11月15日</td>
-              <td>19:00 - 20:00</td>
-              <td>線上</td>
-              <td class="who"><img src="assets/avatar-leo.png" alt="">劉浩林 Leo Lau</td>
-              <td>免費</td>
-              <td><button type="button" class="btn btn-sm btn-pink">立即報名</button></td>
-            </tr>
-            <tr data-kind="free">
-              <td>交易平台實操坊（初階）</td>
-              <td>2026年11月20日</td>
-              <td>18:00 - 19:00</td>
-              <td>實體</td>
-              <td class="who"><img src="assets/avatar-wayno.png" alt="">張思凱 Wayno</td>
-              <td>免費</td>
-              <td><button type="button" class="btn btn-sm btn-pink">立即報名</button></td>
-            </tr>
-            <tr data-kind="paid">
-              <td>數據市 30 分鐘 &amp; 非農夜直播（中階）</td>
-              <td>2026年11月25日</td>
-              <td>19:00 - 20:00</td>
-              <td>線上</td>
-              <td class="who"><img src="assets/avatar-tc.png" alt="">TC Sir</td>
-              <td>HK$1,388</td>
-              <td><button type="button" class="btn btn-sm btn-gold">立即報名</button></td>
-            </tr>
-            <tr data-kind="free">
-              <td>圖表解剖室：K 線・結構・支持阻力</td>
-              <td>2026年12月05日</td>
-              <td>19:00 - 20:00</td>
-              <td>線上</td>
-              <td class="who"><img src="assets/avatar-leo.png" alt="">劉浩林 Leo Lau</td>
-              <td>免費</td>
-              <td><button type="button" class="btn btn-sm btn-pink">立即報名</button></td>
-            </tr>
-            <tr data-kind="paid">
-              <td>季度黃金展望會暨見面會</td>
-              <td>2026年12月10日</td>
-              <td>19:00 - 20:00</td>
-              <td>線上</td>
-              <td class="who"><img src="assets/avatar-leo.png" alt="">劉浩林 Leo Lau</td>
-              <td>HK$1,688</td>
-              <td><button type="button" class="btn btn-sm btn-gold">立即報名</button></td>
-            </tr>
-            <tr data-kind="free">
-              <td>模擬交易擂台 + 賽前訓練營</td>
-              <td>2026年12月15日</td>
-              <td>18:00 - 19:00</td>
-              <td>實體</td>
-              <td class="who"><img src="assets/avatar-wayno.png" alt="">張思凱 Wayno</td>
-              <td>免費</td>
-              <td><button type="button" class="btn btn-sm btn-pink">立即報名</button></td>
-            </tr>
-            <tr data-kind="paid">
-              <td>黃金交易新手班（六堂）</td>
-              <td>2026年12月20日</td>
-              <td>19:00 - 20:00</td>
-              <td>線上</td>
-              <td class="who"><img src="assets/avatar-leo.png" alt="">劉浩林 Leo Lau</td>
-              <td>HK$688</td>
-              <td><button type="button" class="btn btn-sm btn-gold">立即報名</button></td>
-            </tr>
-            <tr data-kind="free">
-              <td>黃金交易策略實戰課程</td>
-              <td>2027年1月20日</td>
-              <td>18:00 - 19:00</td>
-              <td>實體</td>
-              <td class="who"><img src="assets/avatar-tc.png" alt="">TC Sir</td>
-              <td>免費</td>
-              <td><button type="button" class="btn btn-sm btn-pink">立即報名</button></td>
-            </tr>
+            <tr class="schedule-note"><td colspan="7">正在載入課堂…</td></tr>
           </tbody>
         </table>
       </div>
@@ -481,10 +367,10 @@
     <section class="section platform" id="platform">
       <div class="platform-copy">
         <h2><span>學識實戰技術，</span><span class="gold">更要頂級平台配合。</span></h2>
-        <p>金融學院學員可了解 WCG PLUS 專業帳戶開戶優惠。WCG 文傳金業為HKGX 行員編號：12 及香港海關A類註冊機構</p>
+        <p>金融學院學員可了解 WCG PLUS 專業帳戶開戶優惠。WCG 文傳金業為香港黃金交易所（HKGX）12 號行員，及香港海關貴金屬 A 類註冊商。</p>
         <div class="platform-actions">
-          <button type="button" class="btn btn-pill btn-lg">WCG Plus 限時開戶優惠</button>
-          <button type="button" class="btn btn-pill btn-lg btn-wa"><img src="assets/icon-whatsapp.svg" alt="" width="20" height="20">立即 WhatsApp 查詢</button>
+          <a class="btn btn-pill btn-lg" href="https://clientportal.wcghk.com/regist-real">立即開戶</a>
+          <a class="btn btn-pill btn-lg btn-wa" href="https://api.whatsapp.com/send/?phone=85238963609&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener"><img src="assets/icon-whatsapp.svg" alt="" width="20" height="20">立即 WhatsApp 查詢</a>
         </div>
         <small>優惠資格、交易成本、開戶安排及服務條款以官方最新公布為準。</small>
       </div>
@@ -520,22 +406,22 @@
           </button>
           <p>建議先免費報名《01 黃金入門體驗坊》及《03 交易平台實操坊》，無需任何經驗或開戶，先了解報價、點差與模擬盤落單，再按需要報讀《02 XAUUSD 六堂新手班》。</p>
         </article>
-        <article class="faq-item is-open">
-          <button type="button" class="faq-q" aria-expanded="true">
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
             <span>2. 參加免費工作坊真係完全無推銷（Hard Sell）？</span>
             <img src="assets/icon-chevron-faq.svg" alt="" width="24" height="24">
           </button>
           <p>課堂以市場技術分享及風險教育為主，不設強迫推銷或代客操盤。學員可按個人需要自行決定是否參加其他課程或了解平台服務。</p>
         </article>
-        <article class="faq-item is-open">
-          <button type="button" class="faq-q" aria-expanded="true">
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
             <span>3. 如果報名後臨時有事缺席，有冇免費課程重溫？</span>
             <img src="assets/icon-chevron-faq.svg" alt="" width="24" height="24">
           </button>
           <p>《XAUUSD 黃金交易新手班（六堂）》及指定線上工作坊提供課堂錄影重溫安排，實際適用課程及觀看期限以課程公布為準。</p>
         </article>
-        <article class="faq-item is-open">
-          <button type="button" class="faq-q" aria-expanded="true">
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
             <span>4. 如何領取「$0 門檻升級 WCG PLUS 帳戶」學員優惠？</span>
             <img src="assets/icon-chevron-faq.svg" alt="" width="24" height="24">
           </button>
