@@ -353,10 +353,12 @@ a { color: inherit; text-decoration: none; }
 }
 .advanced .card-actions { flex: 1; }
 
-.tutor-grid { grid-template-columns: repeat(3, 1fr); }
+.tutor-grid { display: flex; gap: 16px; align-items: stretch; }
 .tutor {
   position: relative;
-  min-height: 533px;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
   border: 1px solid var(--pink);
   border-radius: 16px;
   overflow: hidden;
@@ -369,10 +371,15 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(182deg, rgba(255, 0, 153, 0) 20%, #ff0099 99%);
 }
 .tutor-photo { position: absolute; inset: 0; z-index: 1; }
-.tutor-photo img { position: absolute; max-width: none; }
-.tutor-photo.leo img { width: 365%; height: 95%; left: -208%; top: 5%; }
-.tutor-photo.wayno img { width: 119%; height: 134%; left: -5.5%; top: -3.7%; }
-.tutor-photo.tc img { width: 127%; height: 143%; left: -23%; top: 0; }
+.tutor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+}
+.tutor-photo.leo img { object-position: 82% 18%; }
+.tutor-photo.wayno img { object-position: center 12%; }
+.tutor-photo.tc img { object-position: center 8%; }
 .tutor-copy {
   position: absolute;
   left: 0;
@@ -654,7 +661,8 @@ tr.is-hidden { display: none; }
   .stat-line { height: 37px; }
   .section { padding: 40px 16px; }
   .section-head h2, .platform h2 { font-size: 28px; }
-  .reason-grid, .advanced-grid, .tutor-grid, .benefit-layout, .story-layout, .feature-grid { grid-template-columns: 1fr; }
+  .reason-grid, .advanced-grid, .benefit-layout, .story-layout, .feature-grid { grid-template-columns: 1fr; }
+  .tutor-grid { flex-direction: column; }
   .compare-hint { display: block; margin: 0 0 12px; text-align: center; color: #9ca7c8; font-size: 12px; }
   .compare { grid-template-columns: 100px minmax(0, 1fr); }
   .compare-labels p { padding-inline: 6px; font-size: 13px; }
@@ -675,7 +683,7 @@ tr.is-hidden { display: none; }
   .platform-actions { flex-direction: column; }
   .platform-actions .btn-lg { width: 100%; }
   .ad-actions .btn-pill { font-size: 14px; padding: 10px 20px; }
-  .tutor { min-height: 460px; }
+  .tutor { flex: none; width: 100%; aspect-ratio: 4 / 5; }
   .quotes { height: auto; }
   .quotes article { flex: none; }
   .quotes small { margin-top: 0; }
@@ -687,21 +695,6 @@ tr.is-hidden { display: none; }
   .advanced-foot { flex-direction: column; align-items: center; }
   .price { width: 100%; text-align: center; }
   .advanced .card-actions { width: 100%; }
-  .tutor-photo img,
-  .tutor-photo.leo img,
-  .tutor-photo.wayno img,
-  .tutor-photo.tc img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    top: 0;
-    max-width: none;
-    object-fit: cover;
-  }
-  .tutor-photo.leo img { object-position: 82% 18%; }
-  .tutor-photo.wayno img { object-position: center 12%; }
-  .tutor-photo.tc img { object-position: center 8%; }
   .platform-copy { align-items: center; text-align: center; }
   .platform h2, .platform-copy > p, .platform small { text-align: center; }
   .platform h2 { align-items: center; }

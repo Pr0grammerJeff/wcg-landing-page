@@ -111,6 +111,7 @@ const WCG_COPY = {
   "course.meta": ["每週一堂 × 6 星期 (高清影片重溫)", "每周一堂 × 6 星期（高清影片重温）", "Weekly for 6 weeks, with HD replay"],
   "course.details": ["課程詳情", "课程详情", "Details"],
   "course.enroll": ["立即報名", "立即报名", "Enroll"],
+  "course.closed": ["截止報名", "截止报名", "Closed"],
   "tutors.title": ["星級導師・實戰經驗分享", "星级导师・实战经验分享", "Instructors"],
   "tutors.lead": ["由市場分析、平台實操到全職交易策略，按專長帶領不同課程。", "由市场分析、平台实操到全职交易策略，按专长带领不同课程。", "Market analysis, platform practice and full-time trading, taught by specialty."],
   "tutor.leo": ["金融投資導師 · 圖表分析教育者", "金融投资导师 · 图表分析教育者", "Instructor · chart education"],

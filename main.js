@@ -181,7 +181,7 @@ function renderSchedule(courses) {
       const buttonClass = ended ? "btn-expired" : fee.kind === "paid" ? "btn-gold" : "btn-pink";
       const link = typeof session.registrationUrl === "string" ? session.registrationUrl : "";
       const action = ended
-        ? `<button type="button" class="btn btn-sm ${buttonClass}" disabled>${escapeHtml(WCG.t("course.enroll"))}</button>`
+        ? `<button type="button" class="btn btn-sm ${buttonClass}" disabled>${escapeHtml(WCG.t("course.closed"))}</button>`
         : /^https?:\/\//.test(link)
           ? `<a class="btn btn-sm ${buttonClass}" href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(WCG.t("course.enroll"))}</a>`
           : `<button type="button" class="btn btn-sm ${buttonClass}">${escapeHtml(WCG.t("course.enroll"))}</button>`;
